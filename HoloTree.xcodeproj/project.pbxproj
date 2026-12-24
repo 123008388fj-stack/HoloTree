@@ -1,0 +1,692 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		BB0000000000000000000001 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000001 /* AppState.swift */; };
+		BB0000000000000000000002 /* HoloTreeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000002 /* HoloTreeApp.swift */; };
+		BB0000000000000000000003 /* MusicBoxSynthesizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000003 /* MusicBoxSynthesizer.swift */; };
+		BB0000000000000000000004 /* ChristmasTreeContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000004 /* ChristmasTreeContent.swift */; };
+		BB0000000000000000000005 /* ChristmasTreeTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000005 /* ChristmasTreeTheme.swift */; };
+		BB0000000000000000000006 /* MetalStageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000006 /* MetalStageView.swift */; };
+		BB0000000000000000000007 /* StageRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000007 /* StageRenderer.swift */; };
+		BB0000000000000000000008 /* StageShaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000008 /* StageShaders.metal */; };
+		BB000000000000000000008A /* StageShaders.metal in Copy Metal Shaders */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000008 /* StageShaders.metal */; };
+		BB0000000000000000000009 /* SceneIR.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000009 /* SceneIR.swift */; };
+		BB0000000000000000000010 /* FoldedStageGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000010 /* FoldedStageGeometry.swift */; };
+		BB0000000000000000000011 /* PanelProjection.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000011 /* PanelProjection.swift */; };
+		BB0000000000000000000012 /* ARKitFaceEyeProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000012 /* ARKitFaceEyeProvider.swift */; };
+		BB0000000000000000000013 /* CalibrationStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000013 /* CalibrationStore.swift */; };
+		BB0000000000000000000014 /* EyeTrackingProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000014 /* EyeTrackingProvider.swift */; };
+		BB0000000000000000000015 /* OneEuroFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000015 /* OneEuroFilter.swift */; };
+		BB0000000000000000000016 /* PhoropterCalibrator.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000016 /* PhoropterCalibrator.swift */; };
+		BB0000000000000000000017 /* PosePredictor.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000017 /* PosePredictor.swift */; };
+		BB0000000000000000000018 /* DiagnosticsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000018 /* DiagnosticsSheet.swift */; };
+		BB0000000000000000000019 /* FloorControlBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000019 /* FloorControlBar.swift */; };
+		BB0000000000000000000020 /* GreetingEditorSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000020 /* GreetingEditorSheet.swift */; };
+		BB0000000000000000000021 /* PhoropterOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000021 /* PhoropterOverlayView.swift */; };
+		BB0000000000000000000022 /* PostureOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000022 /* PostureOverlayView.swift */; };
+		BB0000000000000000000023 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000023 /* Assets.xcassets */; };
+		BB0000000000000000000031 /* PanelProjectionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000031 /* PanelProjectionTests.swift */; };
+		BB0000000000000000000032 /* ChristmasTreeContentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000032 /* ChristmasTreeContentTests.swift */; };
+		BB0000000000000000000041 /* Metal.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000041 /* Metal.framework */; };
+		BB0000000000000000000042 /* MetalKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000042 /* MetalKit.framework */; };
+		BB0000000000000000000043 /* ModelIO.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000043 /* ModelIO.framework */; };
+		BB0000000000000000000044 /* ARKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000044 /* ARKit.framework */; };
+		BB0000000000000000000045 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000045 /* AVFoundation.framework */; };
+		BB0000000000000000000046 /* CoreMotion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000046 /* CoreMotion.framework */; };
+		BB0000000000000000000047 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000047 /* QuartzCore.framework */; };
+		BB0000000000000000000048 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000048 /* SwiftUI.framework */; };
+		BB0000000000000000000049 /* UniformTypeIdentifiers.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000049 /* UniformTypeIdentifiers.framework */; };
+		BB0000000000000000000050 /* Vision.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CC0000000000000000000050 /* Vision.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		DD0000000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA0000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA0000000000000000000101;
+			remoteInfo = HoloTree;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		EE0000000000000000000004 /* Copy Metal Shaders */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 7;
+			files = (
+				BB000000000000000000008A /* StageShaders.metal in Copy Metal Shaders */,
+			);
+			name = "Copy Metal Shaders";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		CC0000000000000000000001 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		CC0000000000000000000002 /* HoloTreeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoloTreeApp.swift; sourceTree = "<group>"; };
+		CC0000000000000000000003 /* MusicBoxSynthesizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicBoxSynthesizer.swift; sourceTree = "<group>"; };
+		CC0000000000000000000004 /* ChristmasTreeContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChristmasTreeContent.swift; sourceTree = "<group>"; };
+		CC0000000000000000000005 /* ChristmasTreeTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChristmasTreeTheme.swift; sourceTree = "<group>"; };
+		CC0000000000000000000006 /* MetalStageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetalStageView.swift; sourceTree = "<group>"; };
+		CC0000000000000000000007 /* StageRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StageRenderer.swift; sourceTree = "<group>"; };
+		CC0000000000000000000008 /* StageShaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = StageShaders.metal; sourceTree = "<group>"; };
+		CC0000000000000000000009 /* SceneIR.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneIR.swift; sourceTree = "<group>"; };
+		CC0000000000000000000010 /* FoldedStageGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoldedStageGeometry.swift; sourceTree = "<group>"; };
+		CC0000000000000000000011 /* PanelProjection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelProjection.swift; sourceTree = "<group>"; };
+		CC0000000000000000000012 /* ARKitFaceEyeProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ARKitFaceEyeProvider.swift; sourceTree = "<group>"; };
+		CC0000000000000000000013 /* CalibrationStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalibrationStore.swift; sourceTree = "<group>"; };
+		CC0000000000000000000014 /* EyeTrackingProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EyeTrackingProvider.swift; sourceTree = "<group>"; };
+		CC0000000000000000000015 /* OneEuroFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneEuroFilter.swift; sourceTree = "<group>"; };
+		CC0000000000000000000016 /* PhoropterCalibrator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoropterCalibrator.swift; sourceTree = "<group>"; };
+		CC0000000000000000000017 /* PosePredictor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PosePredictor.swift; sourceTree = "<group>"; };
+		CC0000000000000000000018 /* DiagnosticsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagnosticsSheet.swift; sourceTree = "<group>"; };
+		CC0000000000000000000019 /* FloorControlBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloorControlBar.swift; sourceTree = "<group>"; };
+		CC0000000000000000000020 /* GreetingEditorSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GreetingEditorSheet.swift; sourceTree = "<group>"; };
+		CC0000000000000000000021 /* PhoropterOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoropterOverlayView.swift; sourceTree = "<group>"; };
+		CC0000000000000000000022 /* PostureOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostureOverlayView.swift; sourceTree = "<group>"; };
+		CC0000000000000000000023 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		CC0000000000000000000024 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		CC0000000000000000000031 /* PanelProjectionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelProjectionTests.swift; sourceTree = "<group>"; };
+		CC0000000000000000000032 /* ChristmasTreeContentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChristmasTreeContentTests.swift; sourceTree = "<group>"; };
+		CC0000000000000000000041 /* Metal.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Metal.framework; path = System/Library/Frameworks/Metal.framework; sourceTree = SDKROOT; };
+		CC0000000000000000000042 /* MetalKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MetalKit.framework; path = System/Library/Frameworks/MetalKit.framework; sourceTree = SDKROOT; };
+		CC0000000000000000000043 /* ModelIO.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ModelIO.framework; path = System/Library/Frameworks/ModelIO.framework; sourceTree = SDKROOT; };
+		CC0000000000000000000044 /* ARKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ARKit.framework; path = System/Library/Frameworks/ARKit.framework; sourceTree = SDKROOT; };
+		CC0000000000000000000045 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
+		CC0000000000000000000046 /* CoreMotion.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMotion.framework; path = System/Library/Frameworks/CoreMotion.framework; sourceTree = SDKROOT; };
+		CC0000000000000000000047 /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
+		CC0000000000000000000048 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		CC0000000000000000000049 /* UniformTypeIdentifiers.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UniformTypeIdentifiers.framework; path = System/Library/Frameworks/UniformTypeIdentifiers.framework; sourceTree = SDKROOT; };
+		CC0000000000000000000050 /* Vision.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Vision.framework; path = System/Library/Frameworks/Vision.framework; sourceTree = SDKROOT; };
+		CC0000000000000000000091 /* HoloTree.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HoloTree.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CC0000000000000000000092 /* HoloTreeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HoloTreeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		EE0000000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BB0000000000000000000041 /* Metal.framework in Frameworks */,
+				BB0000000000000000000042 /* MetalKit.framework in Frameworks */,
+				BB0000000000000000000043 /* ModelIO.framework in Frameworks */,
+				BB0000000000000000000044 /* ARKit.framework in Frameworks */,
+				BB0000000000000000000045 /* AVFoundation.framework in Frameworks */,
+				BB0000000000000000000046 /* CoreMotion.framework in Frameworks */,
+				BB0000000000000000000047 /* QuartzCore.framework in Frameworks */,
+				BB0000000000000000000048 /* SwiftUI.framework in Frameworks */,
+				BB0000000000000000000049 /* UniformTypeIdentifiers.framework in Frameworks */,
+				BB0000000000000000000050 /* Vision.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EE0000000000000000000012 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		FF0000000000000000000001 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				CC0000000000000000000001 /* AppState.swift */,
+				CC0000000000000000000002 /* HoloTreeApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		FF0000000000000000000002 /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				CC0000000000000000000003 /* MusicBoxSynthesizer.swift */,
+			);
+			path = Audio;
+			sourceTree = "<group>";
+		};
+		FF0000000000000000000003 /* Content */ = {
+			isa = PBXGroup;
+			children = (
+				CC0000000000000000000004 /* ChristmasTreeContent.swift */,
+				CC0000000000000000000005 /* ChristmasTreeTheme.swift */,
+			);
+			path = Content;
+			sourceTree = "<group>";
+		};
+		FF0000000000000000000004 /* Shaders */ = {
+			isa = PBXGroup;
+			children = (
+				CC0000000000000000000008 /* StageShaders.metal */,
+			);
+			path = Shaders;
+			sourceTree = "<group>";
+		};
+		FF0000000000000000000005 /* Renderer */ = {
+			isa = PBXGroup;
+			children = (
+				FF0000000000000000000004 /* Shaders */,
+				CC0000000000000000000006 /* MetalStageView.swift */,
+				CC0000000000000000000007 /* StageRenderer.swift */,
+			);
+			path = Renderer;
+			sourceTree = "<group>";
+		};
+		FF0000000000000000000006 /* Scene */ = {
+			isa = PBXGroup;
+			children = (
+				CC0000000000000000000009 /* SceneIR.swift */,
+			);
+			path = Scene;
+			sourceTree = "<group>";
+		};
+		FF0000000000000000000007 /* Stage */ = {
+			isa = PBXGroup;
+			children = (
+				CC0000000000000000000010 /* FoldedStageGeometry.swift */,
+				CC0000000000000000000011 /* PanelProjection.swift */,
+			);
+			path = Stage;
+			sourceTree = "<group>";
+		};
+		FF0000000000000000000008 /* Tracking */ = {
+			isa = PBXGroup;
+			children = (
+				CC0000000000000000000012 /* ARKitFaceEyeProvider.swift */,
+				CC0000000000000000000013 /* CalibrationStore.swift */,
+				CC0000000000000000000014 /* EyeTrackingProvider.swift */,
+				CC0000000000000000000015 /* OneEuroFilter.swift */,
+				CC0000000000000000000016 /* PhoropterCalibrator.swift */,
+				CC0000000000000000000017 /* PosePredictor.swift */,
+			);
+			path = Tracking;
+			sourceTree = "<group>";
+		};
+		FF0000000000000000000009 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				CC0000000000000000000018 /* DiagnosticsSheet.swift */,
+				CC0000000000000000000019 /* FloorControlBar.swift */,
+				CC0000000000000000000020 /* GreetingEditorSheet.swift */,
+				CC0000000000000000000021 /* PhoropterOverlayView.swift */,
+				CC0000000000000000000022 /* PostureOverlayView.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		FF0000000000000000000010 /* HoloTree */ = {
+			isa = PBXGroup;
+			children = (
+				FF0000000000000000000001 /* App */,
+				CC0000000000000000000023 /* Assets.xcassets */,
+				FF0000000000000000000002 /* Audio */,
+				FF0000000000000000000003 /* Content */,
+				FF0000000000000000000005 /* Renderer */,
+				FF0000000000000000000006 /* Scene */,
+				FF0000000000000000000007 /* Stage */,
+				FF0000000000000000000008 /* Tracking */,
+				FF0000000000000000000009 /* UI */,
+				CC0000000000000000000024 /* Info.plist */,
+			);
+			path = HoloTree;
+			sourceTree = "<group>";
+		};
+		FF0000000000000000000011 /* HoloTreeTests */ = {
+			isa = PBXGroup;
+			children = (
+				CC0000000000000000000031 /* PanelProjectionTests.swift */,
+				CC0000000000000000000032 /* ChristmasTreeContentTests.swift */,
+			);
+			path = HoloTreeTests;
+			sourceTree = "<group>";
+		};
+		FF0000000000000000000012 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				CC0000000000000000000091 /* HoloTree.app */,
+				CC0000000000000000000092 /* HoloTreeTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		FF0000000000000000000013 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				CC0000000000000000000041 /* Metal.framework */,
+				CC0000000000000000000042 /* MetalKit.framework */,
+				CC0000000000000000000043 /* ModelIO.framework */,
+				CC0000000000000000000044 /* ARKit.framework */,
+				CC0000000000000000000045 /* AVFoundation.framework */,
+				CC0000000000000000000046 /* CoreMotion.framework */,
+				CC0000000000000000000047 /* QuartzCore.framework */,
+				CC0000000000000000000048 /* SwiftUI.framework */,
+				CC0000000000000000000049 /* UniformTypeIdentifiers.framework */,
+				CC0000000000000000000050 /* Vision.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		FF0000000000000000000000 = {
+			isa = PBXGroup;
+			children = (
+				FF0000000000000000000010 /* HoloTree */,
+				FF0000000000000000000011 /* HoloTreeTests */,
+				FF0000000000000000000013 /* Frameworks */,
+				FF0000000000000000000012 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AA0000000000000000000101 /* HoloTree */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA0000000000000000000202 /* Build configuration list for PBXNativeTarget "HoloTree" */;
+			buildPhases = (
+				EE0000000000000000000001 /* Sources */,
+				EE0000000000000000000002 /* Frameworks */,
+				EE0000000000000000000003 /* Resources */,
+				EE0000000000000000000004 /* Copy Metal Shaders */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HoloTree;
+			productName = HoloTree;
+			productReference = CC0000000000000000000091 /* HoloTree.app */;
+			productType = "com.apple.product-type.application";
+		};
+		AA0000000000000000000102 /* HoloTreeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA0000000000000000000203 /* Build configuration list for PBXNativeTarget "HoloTreeTests" */;
+			buildPhases = (
+				EE0000000000000000000011 /* Sources */,
+				EE0000000000000000000012 /* Frameworks */,
+				EE0000000000000000000013 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DD0000000000000000000002 /* PBXTargetDependency */,
+			);
+			name = HoloTreeTests;
+			productName = HoloTreeTests;
+			productReference = CC0000000000000000000092 /* HoloTreeTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AA0000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2720;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					AA0000000000000000000101 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					AA0000000000000000000102 = {
+						CreatedOnToolsVersion = 27.2;
+						TestTargetID = AA0000000000000000000101;
+					};
+				};
+			};
+			buildConfigurationList = AA0000000000000000000201 /* Build configuration list for PBXProject "HoloTree" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = FF0000000000000000000000;
+			productRefGroup = FF0000000000000000000012 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AA0000000000000000000101 /* HoloTree */,
+				AA0000000000000000000102 /* HoloTreeTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		EE0000000000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BB0000000000000000000023 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EE0000000000000000000013 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		EE0000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BB0000000000000000000001 /* AppState.swift in Sources */,
+				BB0000000000000000000002 /* HoloTreeApp.swift in Sources */,
+				BB0000000000000000000003 /* MusicBoxSynthesizer.swift in Sources */,
+				BB0000000000000000000004 /* ChristmasTreeContent.swift in Sources */,
+				BB0000000000000000000005 /* ChristmasTreeTheme.swift in Sources */,
+				BB0000000000000000000006 /* MetalStageView.swift in Sources */,
+				BB0000000000000000000007 /* StageRenderer.swift in Sources */,
+				BB0000000000000000000008 /* StageShaders.metal in Sources */,
+				BB0000000000000000000009 /* SceneIR.swift in Sources */,
+				BB0000000000000000000010 /* FoldedStageGeometry.swift in Sources */,
+				BB0000000000000000000011 /* PanelProjection.swift in Sources */,
+				BB0000000000000000000012 /* ARKitFaceEyeProvider.swift in Sources */,
+				BB0000000000000000000013 /* CalibrationStore.swift in Sources */,
+				BB0000000000000000000014 /* EyeTrackingProvider.swift in Sources */,
+				BB0000000000000000000015 /* OneEuroFilter.swift in Sources */,
+				BB0000000000000000000016 /* PhoropterCalibrator.swift in Sources */,
+				BB0000000000000000000017 /* PosePredictor.swift in Sources */,
+				BB0000000000000000000018 /* DiagnosticsSheet.swift in Sources */,
+				BB0000000000000000000019 /* FloorControlBar.swift in Sources */,
+				BB0000000000000000000020 /* GreetingEditorSheet.swift in Sources */,
+				BB0000000000000000000021 /* PhoropterOverlayView.swift in Sources */,
+				BB0000000000000000000022 /* PostureOverlayView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EE0000000000000000000011 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BB0000000000000000000031 /* PanelProjectionTests.swift in Sources */,
+				BB0000000000000000000032 /* ChristmasTreeContentTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DD0000000000000000000002 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AA0000000000000000000101 /* HoloTree */;
+			targetProxy = DD0000000000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		AA0000000000000000000301 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.1;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		AA0000000000000000000302 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.1;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 6.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		AA0000000000000000000303 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = HoloTree/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.saddddwjh.holotree;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		AA0000000000000000000304 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = HoloTree/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.saddddwjh.holotree;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		AA0000000000000000000305 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.saddddwjh.holotree.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/HoloTree.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/HoloTree";
+			};
+			name = Debug;
+		};
+		AA0000000000000000000306 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.saddddwjh.holotree.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/HoloTree.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/HoloTree";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AA0000000000000000000201 /* Build configuration list for PBXProject "HoloTree" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA0000000000000000000301 /* Debug */,
+				AA0000000000000000000302 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA0000000000000000000202 /* Build configuration list for PBXNativeTarget "HoloTree" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA0000000000000000000303 /* Debug */,
+				AA0000000000000000000304 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA0000000000000000000203 /* Build configuration list for PBXNativeTarget "HoloTreeTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA0000000000000000000305 /* Debug */,
+				AA0000000000000000000306 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = AA0000000000000000000001 /* Project object */;
+}

@@ -1,0 +1,93 @@
+name: Build Unsigned IPA
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-ipa:
+    runs-on: xcode-27
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select highest available Xcode 27.x SDK
+        run: |
+          set -euo pipefail
+          echo "Installed Xcode bundles:"
+          ls -d /Applications/Xcode*.app || true
+          BEST_XCODE=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -n 1)
+          if [ -z "${BEST_XCODE}" ]; then
+            echo "No Xcode bundle found under /Applications"
+            exit 1
+          fi
+          echo "Selecting ${BEST_XCODE}"
+          sudo xcode-select -s "${BEST_XCODE}/Contents/Developer"
+          xcodebuild -version
+          xcodebuild -showsdks
+
+      - name: Run Unit Tests on Simulator
+        run: |
+          set -euo pipefail
+          SIM_LINE=$(xcrun simctl list devices available | grep -i "iPhone Duo" | head -n 1 || true)
+          if [ -z "${SIM_LINE}" ]; then
+            SIM_LINE=$(xcrun simctl list devices available | grep -i "iPhone" | head -n 1)
+          fi
+          SIM_ID=$(echo "${SIM_LINE}" | sed -E 's/.*\(([A-F0-9-]+)\).*/\1/')
+          echo "Using simulator: ${SIM_LINE} (UDID: ${SIM_ID})"
+          xcodebuild test \
+            -project HoloTree.xcodeproj \
+            -scheme HoloTree \
+            -destination "id=${SIM_ID}" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO
+
+      - name: Build Unsigned Release iOS App (arm64)
+        run: |
+          set -euo pipefail
+          xcodebuild clean build \
+            -project HoloTree.xcodeproj \
+            -scheme HoloTree \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            -derivedDataPath build/DerivedData \
+            ARCHS=arm64 \
+            ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM=""
+
+      - name: Package LiveContainer / iloader Compatible IPA
+        run: |
+          set -euo pipefail
+          APP_PATH="build/DerivedData/Build/Products/Release-iphoneos/HoloTree.app"
+          test -d "${APP_PATH}"
+          rm -rf build/ipa-staging HoloTree-unsigned.ipa
+          mkdir -p build/ipa-staging/Payload
+          cp -R "${APP_PATH}" build/ipa-staging/Payload/HoloTree.app
+
+          # Strip any stray plugins/code signatures and apply clean ad-hoc signature
+          # so LiveContainer ZSign and iloader/SideStore can re-sign cleanly.
+          rm -rf build/ipa-staging/Payload/HoloTree.app/PlugIns
+          rm -rf build/ipa-staging/Payload/HoloTree.app/_CodeSignature
+          codesign --force --sign - --deep --timestamp=none build/ipa-staging/Payload/HoloTree.app
+
+          echo "Verifying Mach-O architecture and Metal shader resources:"
+          file build/ipa-staging/Payload/HoloTree.app/HoloTree
+          ls -la build/ipa-staging/Payload/HoloTree.app/
+
+          (cd build/ipa-staging && zip -r -y ../../HoloTree-unsigned.ipa Payload)
+          ls -lh HoloTree-unsigned.ipa
+
+      - name: Upload Unsigned IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: HoloTree-unsigned-ipa
+          path: HoloTree-unsigned.ipa
+          retention-days: 30
