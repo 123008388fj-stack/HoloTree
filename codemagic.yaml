@@ -32,15 +32,29 @@ workflows:
           set -euo pipefail
           APP_PATH="build/DerivedData/Build/Products/Release-iphoneos/HoloTree.app"
           test -d "${APP_PATH}"
-          rm -rf build/ipa-staging HoloTree-unsigned.ipa
+          if [ -d build/ipa-staging ]; then
+            rm -r build/ipa-staging
+          fi
+          if [ -e HoloTree-unsigned.ipa ]; then
+            rm HoloTree-unsigned.ipa
+          fi
           mkdir -p build/ipa-staging/Payload
           cp -R "${APP_PATH}" build/ipa-staging/Payload/HoloTree.app
 
-          rm -rf build/ipa-staging/Payload/HoloTree.app/PlugIns
-          rm -rf build/ipa-staging/Payload/HoloTree.app/_CodeSignature
+          if [ -d build/ipa-staging/Payload/HoloTree.app/PlugIns ]; then
+            rm -r build/ipa-staging/Payload/HoloTree.app/PlugIns
+          fi
+          if [ -d build/ipa-staging/Payload/HoloTree.app/_CodeSignature ]; then
+            rm -r build/ipa-staging/Payload/HoloTree.app/_CodeSignature
+          fi
           codesign --force --sign - --deep --timestamp=none build/ipa-staging/Payload/HoloTree.app
 
           file build/ipa-staging/Payload/HoloTree.app/HoloTree
+          ls -la \
+            build/ipa-staging/Payload/HoloTree.app/HoloTree \
+            build/ipa-staging/Payload/HoloTree.app/Info.plist \
+            build/ipa-staging/Payload/HoloTree.app/default.metallib \
+            build/ipa-staging/Payload/HoloTree.app/StageShaders.metal
           ls -la build/ipa-staging/Payload/HoloTree.app/
 
           (cd build/ipa-staging && zip -r -y ../../HoloTree-unsigned.ipa Payload)
