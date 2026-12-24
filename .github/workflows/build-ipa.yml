@@ -10,7 +10,11 @@ permissions:
 
 jobs:
   build-ipa:
-    runs-on: xcode-27
+    # 2026-12-24: `xcode-27` 标签下无在线 runner，任务持续 0-step 饿死超时。
+    # 改用 GitHub 托管 macOS runner；下方步骤会自动挑选镜像内最高 Xcode 27.x，
+    # 找不到 27.x 时回退到最高可用版本并打印警告。
+    runs-on: macos-latest
+    timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -36,6 +40,11 @@ jobs:
           fi
           echo "Selecting ${BEST_XCODE}"
           sudo xcode-select -s "${BEST_XCODE}/Contents/Developer"
+          SEL_VER=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "${BEST_XCODE}/Contents/Info.plist" 2>/dev/null || echo "unknown")
+          case "${SEL_VER}" in
+            27.*) echo "Selected Xcode ${SEL_VER} (meets 27.1+ requirement)" ;;
+            *) echo "warning: selected Xcode ${SEL_VER} is not 27.x; README requires Xcode 27.1+. Build may fail if the hosted image lacks a 27.x toolchain." ;;
+          esac
           xcodebuild -version
           xcodebuild -showsdks
 
