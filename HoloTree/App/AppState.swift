@@ -1170,8 +1170,10 @@ public final class AppState: ObservableObject {
         if !activeRenderCalibration.autoCenterSeated && telemetry.isFaceTracked {
             let currentStageX = telemetry.activeEyeStageMm.x / 1000.0
             if isPhoropterActive {
-                let adjusted = phoropterSession.workingSettings.cameraOffsetMeters.x - currentStageX
-                phoropterSession.workingSettings.cameraOffsetMeters.x = min(max(adjusted, -0.16), 0.16)
+                if !phoropterSession.workingSettings.autoCenterSeated {
+                    let adjusted = phoropterSession.workingSettings.cameraOffsetMeters.x - currentStageX
+                    phoropterSession.setHorizontalOffsetMeters(adjusted)
+                }
             } else {
                 let adjusted = calibrationStore.settings.cameraOffsetMeters.x - currentStageX
                 calibrationStore.settings.cameraOffsetMeters.x = min(max(adjusted, -0.16), 0.16)
