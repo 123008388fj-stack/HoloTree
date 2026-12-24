@@ -1,0 +1,49 @@
+workflows:
+  ios-unsigned-ipa:
+    name: Build Unsigned IPA (HoloTree)
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      xcode: 27.2
+    scripts:
+      - name: Verify Xcode and SDKs
+        script: |
+          set -euo pipefail
+          xcodebuild -version
+          xcodebuild -showsdks
+      - name: Build Unsigned Release iOS App (arm64)
+        script: |
+          set -euo pipefail
+          xcodebuild clean build \
+            -project HoloTree.xcodeproj \
+            -scheme HoloTree \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            -derivedDataPath build/DerivedData \
+            ARCHS=arm64 \
+            ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM=""
+      - name: Package LiveContainer / iloader Compatible IPA
+        script: |
+          set -euo pipefail
+          APP_PATH="build/DerivedData/Build/Products/Release-iphoneos/HoloTree.app"
+          test -d "${APP_PATH}"
+          rm -rf build/ipa-staging HoloTree-unsigned.ipa
+          mkdir -p build/ipa-staging/Payload
+          cp -R "${APP_PATH}" build/ipa-staging/Payload/HoloTree.app
+
+          rm -rf build/ipa-staging/Payload/HoloTree.app/PlugIns
+          rm -rf build/ipa-staging/Payload/HoloTree.app/_CodeSignature
+          codesign --force --sign - --deep --timestamp=none build/ipa-staging/Payload/HoloTree.app
+
+          file build/ipa-staging/Payload/HoloTree.app/HoloTree
+          ls -la build/ipa-staging/Payload/HoloTree.app/
+
+          (cd build/ipa-staging && zip -r -y ../../HoloTree-unsigned.ipa Payload)
+          ls -lh HoloTree-unsigned.ipa
+    artifacts:
+      - HoloTree-unsigned.ipa

@@ -1,0 +1,44 @@
+name: CI Runner Auto-Retry
+
+on:
+  workflow_run:
+    workflows: ["Build Unsigned IPA"]
+    types: [completed]
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  retry-unallocated-runner:
+    runs-on: ubuntu-latest
+    if: >-
+      (github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'cancelled') &&
+      github.event.workflow_run.run_attempt < 5
+    steps:
+      - name: Check unallocated runner jobs and rerun
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          RUN_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+        run: |
+          set -euo pipefail
+          echo "Inspecting Build Unsigned IPA run ${RUN_ID} (attempt=${RUN_ATTEMPT}, conclusion=${RUN_CONCLUSION})"
+
+          JOBS_JSON=$(gh api "repos/${GH_REPO}/actions/runs/${RUN_ID}/attempts/${RUN_ATTEMPT}/jobs")
+          TOTAL_JOBS=$(echo "${JOBS_JSON}" | jq '.jobs | length')
+          UNALLOCATED_JOBS=$(echo "${JOBS_JSON}" | jq '[.jobs[] | select((.conclusion == "failure" or .conclusion == "cancelled") and ((.steps // []) | length == 0))] | length')
+          EXECUTED_JOBS=$(echo "${JOBS_JSON}" | jq '[.jobs[] | select(((.steps // []) | length) > 0)] | length')
+
+          echo "total_jobs=${TOTAL_JOBS} unallocated_jobs=${UNALLOCATED_JOBS} executed_jobs=${EXECUTED_JOBS}"
+
+          if [ "${TOTAL_JOBS}" -gt 0 ] && [ "${UNALLOCATED_JOBS}" -gt 0 ] && [ "${EXECUTED_JOBS}" -eq 0 ]; then
+            echo "No hosted runner was acquired (0 steps). Sleeping 20s before retrying..."
+            sleep 20
+            gh run rerun "${RUN_ID}" -R "${GH_REPO}"
+            echo "Requested rerun for run ${RUN_ID} (next attempt: $((RUN_ATTEMPT + 1)))"
+          else
+            echo "Runner executed build steps or failure was not runner starvation; skipping retry."
+          fi

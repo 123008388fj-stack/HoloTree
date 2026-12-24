@@ -422,7 +422,14 @@ public final class ChristmasTreeContent: StageContent {
         let wallProjection = PanelProjection.compute(panel: geometry.wallPanel, eyePosition: eyePos)
 
         // Stay cleanly below the inner under-display camera occlusion region (~v = 0.92 -> NDC y ~ 0.84).
-        let cameraV = geometry.cameraPatchNormalizedCenter?.y ?? 0.92
+        let cameraV: Float
+        if let patch = geometry.cameraPatchNormalizedCenter {
+            let safeSplit = max(geometry.splitFraction, 0.25)
+            let rawV = 1.0 - (patch.y / safeSplit)
+            cameraV = min(max(rawV, 0.50), 0.98)
+        } else {
+            cameraV = 0.92
+        }
         let cameraNdcV = cameraV * 2.0 - 1.0
         let maxSafeNdcY = min(0.78, cameraNdcV - 0.10)
         let minSafeNdcY: Float = -0.82

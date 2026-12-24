@@ -4,22 +4,13 @@ on:
   push:
     branches: [ main ]
   workflow_dispatch:
-    inputs:
-      runner:
-        description: 'GitHub Actions runner label'
-        required: false
-        default: 'xcode-27'
-        type: choice
-        options:
-          - xcode-27
-          - macos-26
 
 permissions:
   contents: read
 
 jobs:
   build-ipa:
-    runs-on: ${{ inputs.runner || 'xcode-27' }}
+    runs-on: xcode-27
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -28,8 +19,17 @@ jobs:
         run: |
           set -euo pipefail
           echo "Installed Xcode bundles:"
-          ls -d /Applications/Xcode*.app || true
-          BEST_XCODE=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -n 1)
+          ls -ld /Applications/Xcode*.app || true
+          BEST_XCODE=$(
+            for app in /Applications/Xcode*.app; do
+              [ -d "${app}/Contents/Developer" ] || continue
+              ver=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "${app}/Contents/Info.plist" 2>/dev/null || echo "0")
+              printf '%s\t%s\n' "${ver}" "${app}"
+            done | awk -F'\t' '$1 ~ /^27(\.|$)/ { print }' | sort -V -k1,1 | tail -n 1 | cut -f2-
+          )
+          if [ -z "${BEST_XCODE}" ]; then
+            BEST_XCODE=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -n 1 || true)
+          fi
           if [ -z "${BEST_XCODE}" ]; then
             echo "No Xcode bundle found under /Applications"
             exit 1
@@ -38,38 +38,6 @@ jobs:
           sudo xcode-select -s "${BEST_XCODE}/Contents/Developer"
           xcodebuild -version
           xcodebuild -showsdks
-
-      - name: Build Tests for iOS Simulator (No-Boot Compilation Check)
-        run: |
-          set -euo pipefail
-          xcodebuild build-for-testing \
-            -project HoloTree.xcodeproj \
-            -scheme HoloTree \
-            -configuration Debug \
-            -sdk iphonesimulator \
-            -destination "generic/platform=iOS Simulator" \
-            -derivedDataPath build/DerivedDataSim \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" \
-            DEVELOPMENT_TEAM=""
-
-      - name: Build Debug iOS App (arm64 Device Code Check)
-        run: |
-          set -euo pipefail
-          xcodebuild build \
-            -project HoloTree.xcodeproj \
-            -scheme HoloTree \
-            -configuration Debug \
-            -sdk iphoneos \
-            -destination "generic/platform=iOS" \
-            -derivedDataPath build/DerivedDataDebug \
-            ARCHS=arm64 \
-            ONLY_ACTIVE_ARCH=NO \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" \
-            DEVELOPMENT_TEAM=""
 
       - name: Build Unsigned Release iOS App (arm64)
         run: |
@@ -116,3 +84,19 @@ jobs:
           name: HoloTree-unsigned-ipa
           path: HoloTree-unsigned.ipa
           retention-days: 30
+
+      - name: Build Tests for iOS Simulator (No-Boot Compilation Check)
+        continue-on-error: false
+        run: |
+          set -euo pipefail
+          xcodebuild build-for-testing \
+            -project HoloTree.xcodeproj \
+            -scheme HoloTree \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination "generic/platform=iOS Simulator" \
+            -derivedDataPath build/DerivedDataSim \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM=""
