@@ -280,6 +280,7 @@ public final class ChristmasTreeContent: StageContent {
 
     func rebuildGeometryIfNeeded(device: MTLDevice, geometry: FoldedStageGeometry) {
         cachedDevice = device
+        var didRebuildAny = false
 
         if needsGeometryRebuild || foliageNode.mesh == nil {
             buildStand(device: device)
@@ -293,16 +294,20 @@ public final class ChristmasTreeContent: StageContent {
             buildSnow(device: device)
             buildMotes(device: device)
             needsGeometryRebuild = false
+            didRebuildAny = true
         }
 
         if needsGreetingRebuild || greetingBillboardNode.mesh == nil {
             buildGreetingBillboard(device: device)
             needsGreetingRebuild = false
+            didRebuildAny = true
         }
 
-        applyTurntableTransform(floorDepth: geometry.floorDepthMeters)
-        updateStarFlareTransform(time: 0.0, dt: 0.0)
-        updateGreetingTransform(time: 0.0, geometry: geometry)
+        if didRebuildAny {
+            applyTurntableTransform(floorDepth: geometry.floorDepthMeters)
+            updateStarFlareTransform(time: 0.0, dt: 0.0)
+            updateGreetingTransform(time: 0.0, geometry: geometry)
+        }
     }
 
     func update(
@@ -409,14 +414,77 @@ public final class ChristmasTreeContent: StageContent {
     private func updateGreetingTransform(time: Float, geometry: FoldedStageGeometry) {
         let hoverOffset = sin(time * 1.15) * 0.00075
         let starWorldTopY = Self.treeApexY * effectiveTreeScale
-        let maxSafeWallY = max(geometry.wallHeightMeters * 0.91, Self.greetingBaseY)
-        let desiredY = max(Self.greetingBaseY, starWorldTopY + 0.0055)
-        let finalY = min(desiredY, maxSafeWallY) + hoverOffset
         let gentleYaw = sin(time * 0.45) * 0.035
 
-        greetingBillboardNode.localTransform = Self.translationMatrix(
-            SIMD3<Float>(0.0, finalY, Self.greetingBaseZ)
-        ) * Self.rotationYMatrix(gentleYaw)
+        let eyePos = (currentEyeStagePosition.x.isFinite && currentEyeStagePosition.y.isFinite && currentEyeStagePosition.z.isFinite)
+            ? currentEyeStagePosition
+            : SIMD3<Float>(0.0, 0.23, 0.42)
+        let wallProjection = PanelProjection.compute(panel: geometry.wallPanel, eyePosition: eyePos)
+
+        // Stay cleanly below the inner under-display camera occlusion region (~v = 0.92 -> NDC y ~ 0.84).
+        let cameraNdcV = geometry.cameraPatchNormalizedCenter.y * 2.0 - 1.0
+        let maxSafeNdcY = min(0.78, cameraNdcV - 0.10)
+        let minSafeNdcY: Float = -0.82
+        let maxSafeNdcX: Float = 0.86
+
+        let baseHalfW: Float = 0.020
+        let baseHalfH: Float = 0.00625
+
+        func projectedBounds(center: SIMD3<Float>, scale: Float) -> (minX: Float, maxX: Float, minY: Float, maxY: Float)? {
+            let hw = baseHalfW * scale
+            let hh = baseHalfH * scale
+            let corners = [
+                SIMD3<Float>(center.x - hw, center.y - hh, center.z),
+                SIMD3<Float>(center.x + hw, center.y - hh, center.z),
+                SIMD3<Float>(center.x - hw, center.y + hh, center.z),
+                SIMD3<Float>(center.x + hw, center.y + hh, center.z)
+            ]
+            var minX = Float.greatestFiniteMagnitude
+            var maxX = -Float.greatestFiniteMagnitude
+            var minY = Float.greatestFiniteMagnitude
+            var maxY = -Float.greatestFiniteMagnitude
+            for corner in corners {
+                let clip = wallProjection.viewProjectionMatrix * SIMD4<Float>(corner, 1.0)
+                guard clip.w > 1e-4 else { return nil }
+                let ndcX = clip.x / clip.w
+                let ndcY = clip.y / clip.w
+                minX = min(minX, ndcX)
+                maxX = max(maxX, ndcX)
+                minY = min(minY, ndcY)
+                maxY = max(maxY, ndcY)
+            }
+            return (minX, maxX, minY, maxY)
+        }
+
+        var plaqueScale: Float = 1.0
+        var centerPos = SIMD3<Float>(0.0, max(Self.greetingBaseY, starWorldTopY + 0.0065), Self.greetingBaseZ)
+
+        if let bounds = projectedBounds(center: centerPos, scale: plaqueScale) {
+            if bounds.maxY > maxSafeNdcY || bounds.minY < minSafeNdcY {
+                let minAboveStar = starWorldTopY + 0.0045
+                if centerPos.y > minAboveStar {
+                    centerPos.y = minAboveStar
+                }
+                if let upperCheck = projectedBounds(center: centerPos, scale: plaqueScale),
+                   upperCheck.maxY > maxSafeNdcY || upperCheck.minY < minSafeNdcY {
+                    let frontZ = min(stagePivotZ + Self.baseBoundingRadiusXZ * effectiveTreeScale + 0.006, geometry.floorDepthMeters - 0.008)
+                    centerPos = SIMD3<Float>(0.0, 0.0115, frontZ)
+                    plaqueScale = 0.84
+                }
+            }
+        }
+
+        if let finalBounds = projectedBounds(center: centerPos, scale: plaqueScale) {
+            let spanX = max(abs(finalBounds.minX), abs(finalBounds.maxX))
+            if spanX > maxSafeNdcX, spanX > 1e-4 {
+                plaqueScale *= (maxSafeNdcX / spanX)
+            }
+        }
+
+        centerPos.y += hoverOffset
+        greetingBillboardNode.localTransform = Self.translationMatrix(centerPos)
+            * Self.rotationYMatrix(gentleYaw)
+            * Self.scaleMatrix(SIMD3<Float>(repeating: plaqueScale))
     }
 
     private func applyLightingModeToMeshes() {
@@ -1413,7 +1481,7 @@ public final class ChristmasTreeContent: StageContent {
 
         var bulbMaterial = StageMaterial()
         bulbMaterial.baseColor = SIMD4<Float>(1.0, 1.0, 1.0, 1.0)
-        bulbMaterial.emissive = SIMD3<Float>(2.5, 2.5, 2.5)
+        bulbMaterial.emissive = SIMD3<Float>(1.65, 1.65, 1.65)
         bulbMaterial.usesVertexColor = true
         bulbMaterial.unlit = true
         bulbMaterial.twinkleEnabled = true

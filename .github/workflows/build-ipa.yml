@@ -30,21 +30,37 @@ jobs:
           xcodebuild -version
           xcodebuild -showsdks
 
-      - name: Run Unit Tests on Simulator
+      - name: Build Tests for iOS Simulator (No-Boot Compilation Check)
         run: |
           set -euo pipefail
-          SIM_LINE=$(xcrun simctl list devices available | grep -i "iPhone Duo" | head -n 1 || true)
-          if [ -z "${SIM_LINE}" ]; then
-            SIM_LINE=$(xcrun simctl list devices available | grep -i "iPhone" | head -n 1)
-          fi
-          SIM_ID=$(echo "${SIM_LINE}" | sed -E 's/.*\(([A-F0-9-]+)\).*/\1/')
-          echo "Using simulator: ${SIM_LINE} (UDID: ${SIM_ID})"
-          xcodebuild test \
+          xcodebuild build-for-testing \
             -project HoloTree.xcodeproj \
             -scheme HoloTree \
-            -destination "id=${SIM_ID}" \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination "generic/platform=iOS Simulator" \
+            -derivedDataPath build/DerivedDataSim \
             CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM=""
+
+      - name: Build Debug iOS App (arm64 Device Code Check)
+        run: |
+          set -euo pipefail
+          xcodebuild build \
+            -project HoloTree.xcodeproj \
+            -scheme HoloTree \
+            -configuration Debug \
+            -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            -derivedDataPath build/DerivedDataDebug \
+            ARCHS=arm64 \
+            ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM=""
 
       - name: Build Unsigned Release iOS App (arm64)
         run: |

@@ -630,11 +630,12 @@ final class StageRenderer {
                 // 2. Clipped Fading Floor Mirror Reflection Pass (Solid mode)
                 if renderReflectionsInSlice {
                     encoder.setDepthStencilState(depthWriteLess)
+                    encoder.setFrontFacing(.clockwise)
                     for item in opaqueItems where item.receivesReflection && item.submesh.primitiveType == .triangle {
                         let reflectedModel = mirrorMatrix * item.worldMatrix
                         let reflectedNormal = Self.normalMatrix(for: reflectedModel)
                         encoder.setRenderPipelineState(solidReflectionPipelineStatic)
-                        encoder.setCullMode(item.submesh.material.doubleSided ? .none : .front)
+                        encoder.setCullMode(item.submesh.material.doubleSided ? .none : .back)
 
                         drawItem(
                             encoder: encoder,
@@ -645,6 +646,7 @@ final class StageRenderer {
                             defaultHologramTint: defaultHoloTint
                         )
                     }
+                    encoder.setFrontFacing(.counterClockwise)
                 }
 
                 // 3. Primary Scene Content

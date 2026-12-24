@@ -115,6 +115,11 @@ inline float computeLightModulation(uint mode, float time, float phase, float sp
     }
 }
 
+inline float3 acesToneMap(float3 hdrColor) {
+    float3 x = max(hdrColor, float3(0.0));
+    return saturate((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14));
+}
+
 inline float4 evaluateStarFlareColor(
     float4 uvPad,
     float3 baseTint,
@@ -125,7 +130,7 @@ inline float4 evaluateStarFlareColor(
 ) {
     float2 p = (uvPad.xy - 0.5) * 2.0;
     float r = length(p);
-    float radialMask = smoothstep(1.0, 0.72, r);
+    float radialMask = 1.0 - smoothstep(0.72, 1.0, r);
     if (radialMask <= 0.0005) {
         return float4(0.0);
     }
@@ -350,7 +355,7 @@ fragment float4 stageGridFragment(
     float edgeFade;
     if (isFloor && isDeepRoom) {
         float deepDist = length(in.worldPos.xz - float2(0.0, 0.025));
-        float horizonFade = smoothstep(0.24, 0.08, deepDist);
+        float horizonFade = 1.0 - smoothstep(0.08, 0.24, deepDist);
         float rearFade = smoothstep(-0.22, -0.02, in.worldPos.z);
         float frontFade = 1.0 - smoothstep(panelSpan - 0.010, panelSpan - 0.001, in.worldPos.z);
         edgeFade = saturate(horizonFade * (0.25 + 0.75 * rearFade) * frontFade);
@@ -513,8 +518,14 @@ fragment float4 solidFragment(
     float3 finalColor;
 
     if ((flags & kFlagUnlit) != 0u) {
-        float3 unlitBase = hasTwinkle ? (albedoSample.rgb * lightMod) : albedoSample.rgb;
-        finalColor = unlitBase + emissive;
+        if (hasTwinkle) {
+            // Preserve saturated ruby/gold/frost hues by tinting HDR emission with bulb vertex color
+            // and applying filmic tonemapping so bright cores stay jewel-like without clipping flat white.
+            float3 bulbHDR = albedoSample.rgb * (0.45 * lightMod + emissive);
+            finalColor = acesToneMap(bulbHDR * 0.92);
+        } else {
+            finalColor = albedoSample.rgb + emissive;
+        }
     } else {
         float3 N = normalize(in.worldNormal);
         if (!isFrontFace) {
@@ -589,9 +600,7 @@ fragment float4 solidFragment(
         float contactAO = mix(0.46, 1.0, smoothstep(0.0, 0.014, heightAboveFloor));
 
         float3 hdrColor = (directKey + sideFillLight + backRimLight + envDiffuse + envSpec) * contactAO + emissive;
-
-        float3 x = max(hdrColor, float3(0.0));
-        finalColor = saturate((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14));
+        finalColor = acesToneMap(hdrColor);
     }
 
     if (reflectionOpacity > 0.0) {
@@ -713,7 +722,12 @@ fragment float4 hologramFragment(
 
     float3 col;
     if ((flags & kFlagUnlit) != 0u) {
-        col = holoBase * holoMod * scanlines + emissive * 0.90;
+        if (hasTwinkle) {
+            float3 bulbHoloHDR = holoBase * (0.45 * holoMod * scanlines + emissive * 0.85);
+            col = acesToneMap(bulbHoloHDR * 0.95);
+        } else {
+            col = holoBase * holoMod * scanlines + emissive * 0.90;
+        }
     } else {
         col = holoBase * (coreIntensity + rimIntensity) * scanlines * sweep * holoMod + emissive * 0.85;
         float3 crestTint = mix(defaultHoloTint, float3(1.0), 0.55);
@@ -828,7 +842,7 @@ vertex LightHaloVertexOut lightHaloVertex(
 
     float4 worldPos = object.modelMatrix * float4(v.position.xyz, 1.0);
     float4 clipPos = frame.viewProjection * worldPos;
-    float dist = max(clipPos.w, 0.12);
+    float dist = max(length(frame.eyeStagePos.xyz - worldPos.xyz), 0.12);
     float perspectiveScale = 0.42 / dist;
     float sizeMod = mix(0.72, 1.18, saturate((mod - 0.24) / 1.12));
 
@@ -851,7 +865,7 @@ fragment float4 lightHaloFragment(
     if (r2 > 0.25) {
         discard_fragment();
     }
-    float edgeMask = smoothstep(0.25, 0.14, r2);
+    float edgeMask = 1.0 - smoothstep(0.14, 0.25, r2);
     float halo = exp(-r2 * 6.2) * edgeMask;
     float holoBoost = mix(1.0, 1.12, frame.accentAndLook.w);
     float intensity = halo * in.color.a * in.modulation * holoBoost;
@@ -895,12 +909,12 @@ vertex SnowVertexOut snowVertex(
     float animZ = v.position.z + cos(time * swayFreq * 0.83 + phase * 1.37) * swayAmp * 0.85;
 
     float bottomFade = smoothstep(0.0, 0.12, normY);
-    float topFade = smoothstep(1.0, 0.88, normY);
+    float topFade = 1.0 - smoothstep(0.88, 1.0, normY);
     float heightFade = bottomFade * topFade;
 
     float4 worldPos = object.modelMatrix * float4(animX, animY, animZ, 1.0);
     float4 clipPos = frame.viewProjection * worldPos;
-    float dist = max(clipPos.w, 0.12);
+    float dist = max(length(frame.eyeStagePos.xyz - worldPos.xyz), 0.12);
 
     SnowVertexOut out;
     out.clipPos = clipPos;
@@ -961,7 +975,7 @@ fragment float4 snowFragment(
 
     // Soft ice-crystal inner glow & smooth circular boundary
     float softCore = exp(-rn * rn * 5.2);
-    float edgeFade = smoothstep(1.0, 0.78, rn);
+    float edgeFade = 1.0 - smoothstep(0.78, 1.0, rn);
 
     float shape = saturate(max(crystalMask * 0.92, softCore * 0.65)) * edgeFade;
     float alpha = saturate(shape * in.color.a * in.heightFade);

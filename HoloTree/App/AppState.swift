@@ -1,3 +1,4 @@
+import AVFoundation
 import Combine
 import CoreMotion
 import Foundation
@@ -535,7 +536,15 @@ public final class AppState: ObservableObject {
         )
         posePredictor.mergeLiveDiagnostics(arkitEyeProvider.liveDiagnostics)
 
-        treeContent.currentEyeStagePosition = eyeStagePos
+        let anchorStagePos = activeStageAnchorMeters
+        let stageAnchorOffset = PosePredictor.computeStageAnchorOffset(
+            eyeStagePos: eyeStagePos,
+            anchorStagePos: anchorStagePos,
+            geometry: stageGeometry,
+            calibration: settings
+        )
+
+        treeContent.currentEyeStagePosition = eyeStagePos - stageAnchorOffset
         treeContent.turntableAutoSpin = autoSpinEnabled && !isUserDraggingTurntable && !isScenePaused
         treeContent.rebuildGeometryIfNeeded(device: device, geometry: stageGeometry)
         treeContent.update(
@@ -544,14 +553,6 @@ public final class AppState: ObservableObject {
             geometry: stageGeometry,
             calibration: settings,
             look: look
-        )
-
-        let anchorStagePos = activeStageAnchorMeters
-        let stageAnchorOffset = PosePredictor.computeStageAnchorOffset(
-            eyeStagePos: eyeStagePos,
-            anchorStagePos: anchorStagePos,
-            geometry: stageGeometry,
-            calibration: settings
         )
 
         if isPhoropterActive {
@@ -607,10 +608,6 @@ public final class AppState: ObservableObject {
     // MARK: - Hardware Hinge & Reserved Regions
 
     public func handleSystemHingeAngle(degrees: Float) {
-        guard !activeRenderCalibration.manualFoldOverride else {
-            applyFoldOverrideIfNeeded()
-            return
-        }
         guard degrees.isFinite else { return }
         let clamped = min(max(degrees, 0.0), 180.0)
         let wasClosed = rawHingeAngleDegrees < FoldedStageGeometry.closedCoverThresholdDegrees
@@ -623,6 +620,10 @@ public final class AppState: ObservableObject {
 
         hasReceivedSystemHingeAngle = true
         rawHingeAngleDegrees = clamped
+        guard !activeRenderCalibration.manualFoldOverride else {
+            applyFoldOverrideIfNeeded()
+            return
+        }
         syncGeometryFromState()
     }
 
@@ -771,6 +772,14 @@ public final class AppState: ObservableObject {
                 startActiveTrackingProvider()
                 return
             }
+            #if os(iOS) && !targetEnvironment(simulator)
+            let authStatus = AVCaptureDevice.authorizationStatus(for: .video)
+            if authStatus == .authorized || authStatus == .notDetermined {
+                cameraAccessDenied = false
+            } else {
+                cameraAccessDenied = true
+            }
+            #endif
             if cameraAccessDenied {
                 showTrackingStatusMessage("请在系统设置中开启摄像头权限")
                 trackingMode = .manual
@@ -1160,8 +1169,13 @@ public final class AppState: ObservableObject {
         posePredictor.recenterAutoCenter()
         if !activeRenderCalibration.autoCenterSeated && telemetry.isFaceTracked {
             let currentStageX = telemetry.activeEyeStageMm.x / 1000.0
-            let adjusted = calibrationStore.settings.cameraOffsetMeters.x - currentStageX
-            calibrationStore.settings.cameraOffsetMeters.x = min(max(adjusted, -0.16), 0.16)
+            if isPhoropterActive {
+                let adjusted = phoropterSession.workingSettings.cameraOffsetMeters.x - currentStageX
+                phoropterSession.workingSettings.cameraOffsetMeters.x = min(max(adjusted, -0.16), 0.16)
+            } else {
+                let adjusted = calibrationStore.settings.cameraOffsetMeters.x - currentStageX
+                calibrationStore.settings.cameraOffsetMeters.x = min(max(adjusted, -0.16), 0.16)
+            }
         }
         snapEyeOnNextFrame = true
         syncGeometryFromState()

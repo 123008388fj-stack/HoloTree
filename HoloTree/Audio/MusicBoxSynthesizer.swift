@@ -325,12 +325,15 @@ public final class MusicBoxSynthesizer: @unchecked Sendable {
 
     private struct ControlState: @unchecked Sendable {
         var isPlaying: Bool = false
+        var stopGeneration: UInt64 = 0
         var engine: AVAudioEngine? = nil
         var sourceNode: AVAudioSourceNode? = nil
         var renderState: RenderState? = nil
+        var configObserver: NSObjectProtocol? = nil
     }
 
     private let controlLock = OSAllocatedUnfairLock(initialState: ControlState())
+    private let pauseQueue = DispatchQueue(label: "com.holotree.audio.control", qos: .userInitiated)
     private let compiledEvents: [NoteEvent]
     private let loopDurationSeconds: Double
 
@@ -345,7 +348,15 @@ public final class MusicBoxSynthesizer: @unchecked Sendable {
     }
 
     deinit {
-        stop()
+        controlLock.withLock { state in
+            if let observer = state.configObserver {
+                NotificationCenter.default.removeObserver(observer)
+                state.configObserver = nil
+            }
+            state.renderState?.isEnabledAtomic.store(false, ordering: .relaxed)
+            state.engine?.stop()
+            state.isPlaying = false
+        }
     }
 
     public func setEnabled(_ enabled: Bool) {
@@ -358,7 +369,9 @@ public final class MusicBoxSynthesizer: @unchecked Sendable {
 
     public func start() {
         controlLock.withLock { state in
+            state.stopGeneration &+= 1
             if state.isPlaying, let engine = state.engine, engine.isRunning {
+                state.renderState?.isEnabledAtomic.store(true, ordering: .relaxed)
                 return
             }
 
@@ -375,6 +388,7 @@ public final class MusicBoxSynthesizer: @unchecked Sendable {
                 state.engine = built.engine
                 state.sourceNode = built.sourceNode
                 state.renderState = built.renderState
+                installConfigurationObserverLocked(state: &state, engine: built.engine)
             }
 
             guard let engine = state.engine, let renderState = state.renderState else {
@@ -406,6 +420,7 @@ public final class MusicBoxSynthesizer: @unchecked Sendable {
                         state.engine = rebuilt.engine
                         state.sourceNode = rebuilt.sourceNode
                         state.renderState = rebuilt.renderState
+                        installConfigurationObserverLocked(state: &state, engine: rebuilt.engine)
                         state.isPlaying = true
                         return
                     } catch {
@@ -419,12 +434,54 @@ public final class MusicBoxSynthesizer: @unchecked Sendable {
     }
 
     public func stop() {
-        controlLock.withLock { state in
+        let scheduledGeneration: UInt64? = controlLock.withLock { state in
+            state.stopGeneration &+= 1
+            let gen = state.stopGeneration
             state.renderState?.isEnabledAtomic.store(false, ordering: .relaxed)
-            if let engine = state.engine, engine.isRunning {
-                engine.pause()
-            }
             state.isPlaying = false
+            return (state.engine?.isRunning == true) ? gen : nil
+        }
+        guard let gen = scheduledGeneration else { return }
+        // Allow the 40 ms lock-free fade-out inside the audio render callback to complete
+        // cleanly before pausing AVAudioEngine so stop never clicks.
+        pauseQueue.asyncAfter(deadline: .now() + .milliseconds(60)) { [weak self] in
+            guard let self else { return }
+            self.controlLock.withLock { state in
+                guard state.stopGeneration == gen, !state.isPlaying else { return }
+                if let engine = state.engine, engine.isRunning {
+                    engine.pause()
+                }
+            }
+        }
+    }
+
+    private func installConfigurationObserverLocked(state: inout ControlState, engine: AVAudioEngine) {
+        if let existing = state.configObserver {
+            NotificationCenter.default.removeObserver(existing)
+            state.configObserver = nil
+        }
+        state.configObserver = NotificationCenter.default.addObserver(
+            forName: .AVAudioEngineConfigurationChange,
+            object: engine,
+            queue: nil
+        ) { [weak self] _ in
+            guard let self else { return }
+            self.pauseQueue.async { [weak self] in
+                guard let self else { return }
+                let shouldRestart = self.controlLock.withLock { state in
+                    if state.isPlaying {
+                        state.engine?.stop()
+                        state.engine = nil
+                        state.sourceNode = nil
+                        state.renderState = nil
+                        return true
+                    }
+                    return false
+                }
+                if shouldRestart {
+                    self.start()
+                }
+            }
         }
     }
 
